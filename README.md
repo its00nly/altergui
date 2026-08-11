@@ -12,7 +12,7 @@ AlterGui is a Roblox Studio plugin that turns a written spec into a playable pla
 ### Quick (recommended)
 
 ```bash
-git clone https://github.com/nathanspear/altergui.git
+git clone https://github.com/its00nly/altergui.git
 cd altergui
 ./install.sh
 ```
