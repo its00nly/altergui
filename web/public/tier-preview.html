@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AlterGui Tier Icons — v1.9.5</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { background: #0a0a0b; color: #fafaf9; font-family: system-ui, sans-serif; min-height: 100vh; display: flex; flex-direction: column; align-items: center; padding: 48px 24px; gap: 28px; }
+    h1 { font-size: 13px; font-weight: 600; color: #71717a; letter-spacing: 0.06em; text-transform: uppercase; }
+    .list { display: flex; flex-direction: column; gap: 0; width: 100%; max-width: 400px; border-radius: 12px; overflow: hidden; border: 1px solid rgba(255,255,255,0.08); }
+    .row { display: flex; align-items: center; gap: 16px; padding: 16px 20px; background: #111113; border-bottom: 1px solid rgba(255,255,255,0.06); }
+    .row:last-child { border-bottom: none; }
+    .chip { width: 48px; height: 48px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+    .meta h2 { font-size: 16px; font-weight: 600; color: #fafaf9; }
+    .meta p { font-size: 12px; color: #71717a; margin-top: 3px; }
+  </style>
+</head>
+<body>
+  <h1>AlterGui tier icons · v1.9.5</h1>
+  <div class="list" id="list"></div>
+  <script>
+    const CANVAS = 48;
+    const node = (x,y,r) => ({x,y,r});
+    const seg = (x1,y1,x2,y2) => ({x1,y1,x2,y2});
+    function ringNodes(cx,cy,r,n,start=-Math.PI/2){return Array.from({length:n},(_,i)=>{const a=start+(i/n)*Math.PI*2;return node(cx+r*Math.cos(a),cy+r*Math.sin(a),1.75);});}
+    function buildVast(){const cx=24,cy=24,o=ringNodes(cx,cy,15,8),inn=ringNodes(cx,cy,8,6,-Math.PI/2+Math.PI/6),c=node(cx,cy,2),lines=[],nodes=[c,...o,...inn];o.forEach((a,i)=>{const b=o[(i+1)%o.length];lines.push(seg(a.x,a.y,b.x,b.y),seg(cx,cy,a.x,a.y));});inn.forEach((a,i)=>{const b=inn[(i+1)%inn.length];lines.push(seg(a.x,a.y,b.x,b.y),seg(cx,cy,a.x,a.y),seg(a.x,a.y,o[(i*2)%o.length].x,o[(i*2)%o.length].y));});lines.push(seg(o[0].x,o[0].y,o[4].x,o[4].y),seg(o[2].x,o[2].y,o[6].x,o[6].y));return{lines,nodes};}
+    const GLYPHS=[
+      {lines:[seg(13,24,35,24)],nodes:[node(13,24,2),node(35,24,2)]},
+      {lines:[seg(24,24,24,11),seg(24,24,37,24),seg(24,24,24,37),seg(24,24,11,24)],nodes:[node(24,24,2),node(24,11,2),node(37,24,2),node(24,37,2),node(11,24,2)]},
+      {lines:[seg(24,11,11,37),seg(11,37,37,37),seg(37,37,24,11)],nodes:[node(24,11,2.5),node(11,37,2.5),node(37,37,2.5)]},
+      {lines:[seg(14,14,34,14),seg(34,14,34,34),seg(34,34,14,34),seg(14,34,14,14)],nodes:[node(14,14,2),node(34,14,2),node(34,34,2),node(14,34,2)]},
+      {lines:[seg(24,12,24,24),seg(24,24,24,36),seg(24,24,13,20),seg(13,20,11,32),seg(24,24,11,32),seg(24,24,35,28),seg(35,28,37,16),seg(24,12,37,16)],nodes:[node(24,12,2),node(24,24,2),node(24,36,2),node(13,20,2),node(35,28,2),node(11,32,2),node(37,16,2)]},
+      {lines:[seg(16,22,30,22),seg(30,22,30,36),seg(30,36,16,36),seg(16,36,16,22),seg(24,14,38,14),seg(38,14,38,28),seg(38,28,24,28),seg(24,28,24,14),seg(16,22,24,14),seg(30,22,38,14),seg(30,36,38,28),seg(16,36,24,28)],nodes:[node(16,22,2),node(30,22,2),node(30,36,2),node(16,36,2),node(24,14,2),node(38,14,2),node(38,28,2),node(24,28,2)]},
+      buildVast()
+    ];
+    const TIERS=[
+      {label:"Speck",sub:"Minimal, near-instant.",color:"#fafaf9"},
+      {label:"Micro",sub:"Light everyday tasks.",color:"#fafaf9"},
+      {label:"Small",sub:"Quick, efficient reasoning.",color:"#fafaf9"},
+      {label:"Medium",sub:"Balanced accuracy and speed.",color:"#fafaf9"},
+      {label:"Heavy",sub:"Deeper multi-step reasoning.",color:"#fafaf9"},
+      {label:"Large",sub:"High accuracy on complex tasks.",color:"#fafaf9"},
+      {label:"Vast",sub:"Maximum depth, most thorough.",color:"#fafaf9"},
+    ];
+    function svg(g,color){const L=g.lines.map(s=>`<line x1="${s.x1}" y1="${s.y1}" x2="${s.x2}" y2="${s.y2}" stroke="${color}" stroke-width="1.5" stroke-linecap="round"/>`).join("");const N=g.nodes.map(n=>`<circle cx="${n.x}" cy="${n.y}" r="${n.r}" fill="${color}"/>`).join("");return `<svg width="${CANVAS}" height="${CANVAS}" viewBox="0 0 ${CANVAS} ${CANVAS}" fill="none">${L}${N}</svg>`;}
+    document.getElementById("list").innerHTML=TIERS.map((t,i)=>`<div class="row"><div class="chip">${svg(GLYPHS[i],t.color)}</div><div class="meta"><h2>${t.label}</h2><p>${t.sub}</p></div></div>`).join("");
+  </script>
+</body>
+</html>

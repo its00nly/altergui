@@ -1,0 +1,13 @@
+{
+  "name": "AlterGui",
+  "globIgnorePaths": ["**/*.spec.lua"],
+  "syncRules": [
+    {
+      "pattern": "init.plugin.lua",
+      "use": "pluginScript"
+    }
+  ],
+  "tree": {
+    "$path": "src"
+  }
+}

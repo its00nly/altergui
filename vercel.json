@@ -1,0 +1,7 @@
+{
+  "buildCommand": "./build-plugin.sh && cd web && npm run build",
+  "outputDirectory": "web/dist",
+  "framework": "vite",
+  "installCommand": "cd web && npm install",
+  "rewrites": [{ "source": "/((?!assets/).*)", "destination": "/index.html" }]
+}

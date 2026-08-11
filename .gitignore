@@ -1,0 +1,25 @@
+# Dependencies & build output
+node_modules/
+web/dist/
+web/node_modules/
+
+# Recovery artifacts (local only)
+recovery/
+
+# API keys and local plugin settings
+.env
+*.env
+
+# Roblox build artifacts
+*.rbxl
+*.rbxlx
+*.rbxm
+*.rbxmx
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Editor
+.vscode/
+.idea/
