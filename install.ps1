@@ -30,8 +30,14 @@ Copy-Item -Force (Join-Path $SrcModules "*.lua") $DestModules
 $ModuleCount = (Get-ChildItem $DestModules -Filter "*.lua").Count
 $AppConfig = Get-Content (Join-Path $ScriptDir "src\Modules\AppConfig.lua") -Raw
 $Version = "unknown"
-if ($AppConfig -match 'VERSION\s*=\s*"([^"]+)"') {
-    $Version = $Matches[1]
+foreach ($line in ($AppConfig -split "`r?`n")) {
+    if ($line -match "AppConfig\.VERSION\s*=") {
+        $parts = $line.Split('"')
+        if ($parts.Length -ge 2) {
+            $Version = $parts[1].Trim()
+        }
+        break
+    }
 }
 
 Write-Host ""
