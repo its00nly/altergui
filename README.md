@@ -9,7 +9,23 @@ AlterGui is a Roblox Studio plugin that turns a written spec into a playable pla
 
 ## Install
 
-### Quick (recommended)
+### Windows (PowerShell / CMD)
+
+```powershell
+git clone https://github.com/its00nly/altergui.git
+cd altergui
+.\install.bat
+```
+
+Or in PowerShell directly:
+
+```powershell
+powershell -ExecutionPolicy Bypass -File .\install.ps1
+```
+
+Installs to: `%LOCALAPPDATA%\Roblox\Plugins\AlterGui`
+
+### macOS / Linux
 
 ```bash
 git clone https://github.com/its00nly/altergui.git
@@ -17,7 +33,7 @@ cd altergui
 ./install.sh
 ```
 
-Restart Roblox Studio, enable **Game Settings → Security → Allow HTTP Requests**, then open **Plugins → AlterGui**.
+macOS: `~/Documents/Roblox/Plugins/AlterGui` · Linux: `~/.local/share/Roblox/Plugins/AlterGui`
 
 ### Download zip
 

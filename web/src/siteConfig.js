@@ -13,7 +13,7 @@ export const PLUGIN = {
   version: "1.9.7",
   name: "AlterGui",
   downloadZip: "/AlterGui-plugin.zip",
-  installScript: "./install.sh",
+  installScript: ".\\install.bat",
   pluginsFolderHint: "Roblox → Plugins → Plugins Folder → AlterGui/",
 };
 

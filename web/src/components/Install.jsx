@@ -10,7 +10,7 @@ const STEPS = [
   {
     n: 1,
     title: "Get the plugin",
-    body: "Clone the repo and run install.sh, or download the zip and unzip into your Roblox Plugins folder.",
+    body: "Clone the repo and run .\\install.bat (Windows) or ./install.sh (Mac/Linux), or download the zip into your Plugins folder.",
   },
   {
     n: 2,
@@ -35,7 +35,7 @@ export default function Install() {
   async function copy() {
     try {
       await navigator.clipboard.writeText(
-        `git clone <repo-url>\ncd altergui\n${PLUGIN.installScript}`
+        `git clone https://github.com/its00nly/altergui.git\ncd altergui\n.\\install.bat`
       );
       setCopied(true);
       setTimeout(() => setCopied(false), 1500);
@@ -102,9 +102,9 @@ export default function Install() {
             </div>
             <pre className="overflow-x-auto p-4 font-mono text-xs leading-relaxed text-terminal-fg">
               <code>
-                git clone &lt;repo-url&gt;{"\n"}
+                git clone https://github.com/its00nly/altergui.git{"\n"}
                 cd altergui{"\n"}
-                {PLUGIN.installScript}
+                .\install.bat
               </code>
             </pre>
           </div>
