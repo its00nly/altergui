@@ -2,9 +2,11 @@
 node_modules/
 web/dist/
 web/node_modules/
+dist/
 
 # Recovery artifacts (local only)
 recovery/
+scripts/recover_from_transcript.py
 
 # API keys and local plugin settings
 .env
@@ -23,3 +25,4 @@ Thumbs.db
 # Editor
 .vscode/
 .idea/
+dist/
